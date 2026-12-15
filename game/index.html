@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Static Hush — Spot the Difference</title>
+<meta name="description" content="A dreamcore spot-the-difference game: an empty classroom at 3:33, a corridor of doors, a rooftop at dusk.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='42' fill='%232c3558'/%3E%3Ccircle cx='62' cy='42' r='30' fill='%23f7ead0'/%3E%3Ccircle cx='74' cy='36' r='26' fill='%232c3558'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<main class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="moon" aria-hidden="true"></div>
+      <div>
+        <h1>Static Hush</h1>
+        <p class="tag">spot the difference · a dreamcore hunt</p>
+      </div>
+    </div>
+    <div class="hud" role="status" aria-live="polite">
+      <div class="stat big"><span class="k">Remaining</span><span class="v" id="remaining">10</span></div>
+      <div class="stat"><span class="k">Found</span><span class="v" id="found">0/10</span></div>
+      <div class="stat"><span class="k">Time</span><span class="v" id="time">0:00</span></div>
+      <div class="stat"><span class="k">Score</span><span class="v" id="score">0</span></div>
+      <div class="stat"><span class="k">Misses</span><span class="v" id="misses">0</span></div>
+    </div>
+  </header>
+
+  <section class="levelbar">
+    <div>
+      <h2 id="levelName">Level 1 · The Empty Classroom</h2>
+      <p id="levelSub">The clock stopped at 3:33. Count your shadows.</p>
+    </div>
+    <div class="dots" id="dots" aria-label="Differences found"></div>
+    <div class="actions">
+      <button id="hintBtn" type="button">Hint <span id="hintsLeft">(3)</span></button>
+      <button id="soundBtn" type="button" aria-pressed="true">Sound on</button>
+      <button id="restartBtn" type="button">Restart level</button>
+    </div>
+  </section>
+
+  <section class="boards" id="boards">
+    <figure class="board" id="boardA">
+      <figcaption><span class="badge">A</span> the dream as it was</figcaption>
+      <div class="stage" id="stageA" tabindex="0" role="application"
+           aria-label="Picture A. Click a difference, or use arrow keys and Enter."></div>
+    </figure>
+    <div class="vs" aria-hidden="true">≠</div>
+    <figure class="board" id="boardB">
+      <figcaption><span class="badge alt">B</span> the dream, changed</figcaption>
+      <div class="stage" id="stageB" tabindex="0" role="application"
+           aria-label="Picture B. Click a difference, or use arrow keys and Enter."></div>
+    </figure>
+    <div class="overlay" id="overlay" hidden>
+      <div class="card">
+        <p class="card-kicker" id="cardKicker">Level complete</p>
+        <h3 id="cardTitle">You counted every shadow.</h3>
+        <p id="cardBody"></p>
+        <div class="card-stats" id="cardStats"></div>
+        <button id="nextBtn" type="button">Next level →</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p class="message" id="message" aria-live="polite">Click either picture where they differ. Several differences are still hiding.</p>
+    <p class="keys">
+      <kbd>←↑↓→</kbd> move crosshair · <kbd>Enter</kbd>/<kbd>Space</kbd> mark ·
+      <kbd>Tab</kbd> switch picture · <kbd>H</kbd> hint · <kbd>R</kbd> restart
+    </p>
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
